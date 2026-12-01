@@ -172,14 +172,15 @@
  #screen > section#flightView.cockpit-tracking{top:42vh!important}
 }
 
-/* Focusweergave voor de navigatieknoppen Satellieten en Systemen */
+/* Compacte focusweergave: tracking blijft binnen de vrije middenkolom */
 #tabs{z-index:90!important}
 #screen.flight-focus > #flightView.cockpit-tracking,
 #screen.satellite-focus > #satelliteView.cockpit-tracking{
  position:fixed!important;z-index:80!important;
- top:13vh!important;left:4vw!important;right:auto!important;bottom:3vh!important;
- width:92vw!important;height:auto!important;min-height:0!important;max-height:none!important;
- transform:none!important;padding:14px!important;
+ top:20vh!important;left:50%!important;right:auto!important;bottom:auto!important;
+ width:min(58vw,980px)!important;height:58vh!important;
+ min-height:380px!important;max-height:620px!important;
+ transform:translateX(-50%)!important;padding:12px!important;
 }
 #screen.flight-focus > #satelliteView.cockpit-tracking,
 #screen.satellite-focus > #flightView.cockpit-tracking{display:none!important}
@@ -188,7 +189,9 @@
 @media(max-width:700px){
  #screen.flight-focus > #flightView.cockpit-tracking,
  #screen.satellite-focus > #satelliteView.cockpit-tracking{
-  top:12vh!important;left:3vw!important;width:94vw!important;bottom:2vh!important;padding:8px!important;
+  top:16vh!important;left:50%!important;width:92vw!important;height:66vh!important;
+  min-height:280px!important;max-height:none!important;bottom:auto!important;
+  transform:translateX(-50%)!important;padding:8px!important;
  }
 }
 
