@@ -171,6 +171,26 @@
  #screen > section#satelliteView.cockpit-tracking{top:18vh!important}
  #screen > section#flightView.cockpit-tracking{top:42vh!important}
 }
+
+/* Focusweergave voor de navigatieknoppen Satellieten en Systemen */
+#tabs{z-index:90!important}
+#screen.flight-focus > #flightView.cockpit-tracking,
+#screen.satellite-focus > #satelliteView.cockpit-tracking{
+ position:fixed!important;z-index:80!important;
+ top:13vh!important;left:4vw!important;right:auto!important;bottom:3vh!important;
+ width:92vw!important;height:auto!important;min-height:0!important;max-height:none!important;
+ transform:none!important;padding:14px!important;
+}
+#screen.flight-focus > #satelliteView.cockpit-tracking,
+#screen.satellite-focus > #flightView.cockpit-tracking{display:none!important}
+#screen.flight-focus > #flightView .tracking-map,
+#screen.satellite-focus > #satelliteView .tracking-map{flex:1 1 auto!important;height:auto!important;min-height:0!important}
+@media(max-width:700px){
+ #screen.flight-focus > #flightView.cockpit-tracking,
+ #screen.satellite-focus > #satelliteView.cockpit-tracking{
+  top:12vh!important;left:3vw!important;width:94vw!important;bottom:2vh!important;padding:8px!important;
+ }
+}
 </style></head>
 <body><main id="screen">
 <img id="cockpit" src="cockpit.jpg" alt="Cyber Command Center cockpit met aarde en wereld in beeld">
@@ -323,15 +343,16 @@ function showDrawerView(view){
 }
 document.querySelectorAll('#tabs button').forEach(btn=>btn.addEventListener('click',()=>{
  const view=btn.dataset.view;
+ const screen=document.getElementById('screen');
+ screen.classList.remove('flight-focus','satellite-focus');
  if(view==='satellite'||view==='systems'){
   drawer.classList.remove('open');
   const panel=document.getElementById(view==='satellite'?'satelliteView':'flightView');
   panel.classList.add('active');
-  panel.scrollIntoView({behavior:'smooth',block:'nearest'});
-  panel.style.outline='2px solid #55eaff';
-  setTimeout(()=>{panel.style.outline='';},1400);
+  screen.classList.add(view==='satellite'?'satellite-focus':'flight-focus');
   if(view==='satellite')startSatelliteTracking();
-  else startFlightTracking();
+  else startFlightTracking(true);
+  setTimeout(()=>{if(view==='satellite'&&satelliteMap)satelliteMap.invalidateSize();if(view==='systems'&&flightMap)flightMap.invalidateSize();},250);
   return;
  }
  showDrawerView(view==='weather'?'weather':view==='navigation'?'navigation':'command');
