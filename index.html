@@ -191,6 +191,10 @@
   top:12vh!important;left:3vw!important;width:94vw!important;bottom:2vh!important;padding:8px!important;
  }
 }
+
+/* Middengebied blijft leeg totdat Satellieten of Systemen bewust wordt gekozen */
+#screen:not(.satellite-focus):not(.flight-focus) > #satelliteView.cockpit-tracking,
+#screen:not(.satellite-focus):not(.flight-focus) > #flightView.cockpit-tracking{display:none!important}
 </style></head>
 <body><main id="screen">
 <img id="cockpit" src="cockpit.jpg" alt="Cyber Command Center cockpit met aarde en wereld in beeld">
@@ -345,6 +349,10 @@ document.querySelectorAll('#tabs button').forEach(btn=>btn.addEventListener('cli
  const view=btn.dataset.view;
  const screen=document.getElementById('screen');
  screen.classList.remove('flight-focus','satellite-focus');
+ if(view==='command'){
+  drawer.classList.remove('open');
+  return;
+ }
  if(view==='satellite'||view==='systems'){
   drawer.classList.remove('open');
   const panel=document.getElementById(view==='satellite'?'satelliteView':'flightView');
