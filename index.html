@@ -361,9 +361,22 @@ document.querySelectorAll('#tabs button').forEach(btn=>btn.addEventListener('cli
   const panel=document.getElementById(view==='satellite'?'satelliteView':'flightView');
   panel.classList.add('active');
   screen.classList.add(view==='satellite'?'satellite-focus':'flight-focus');
+  /* Inline important sizing guarantees the tracking map stays inside the center area */
+  panel.style.setProperty('position','fixed','important');
+  panel.style.setProperty('z-index','80','important');
+  panel.style.setProperty('top','25vh','important');
+  panel.style.setProperty('left','50%','important');
+  panel.style.setProperty('right','auto','important');
+  panel.style.setProperty('bottom','auto','important');
+  panel.style.setProperty('width','min(40vw,640px)','important');
+  panel.style.setProperty('height','42vh','important');
+  panel.style.setProperty('min-height','260px','important');
+  panel.style.setProperty('max-height','420px','important');
+  panel.style.setProperty('transform','translateX(-50%)','important');
+  panel.style.setProperty('padding','10px','important');
   if(view==='satellite')startSatelliteTracking();
   else startFlightTracking(true);
-  setTimeout(()=>{if(view==='satellite'&&satelliteMap)satelliteMap.invalidateSize();if(view==='systems'&&flightMap)flightMap.invalidateSize();},250);
+  setTimeout(()=>{if(view==='satellite'&&satelliteMap)satelliteMap.invalidateSize();if(view==='systems'&&flightMap)flightMap.invalidateSize();},300);
   return;
  }
  showDrawerView(view==='weather'?'weather':view==='navigation'?'navigation':'command');
