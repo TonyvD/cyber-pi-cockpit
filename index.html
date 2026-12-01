@@ -198,6 +198,9 @@
 /* Middengebied blijft leeg totdat Satellieten of Systemen bewust wordt gekozen */
 #screen:not(.satellite-focus):not(.flight-focus) > #satelliteView.cockpit-tracking,
 #screen:not(.satellite-focus):not(.flight-focus) > #flightView.cockpit-tracking{display:none!important}
+
+#flightView .tracking-toolbar span{font-size:13px!important;font-weight:800!important;color:#79f4ff!important;text-shadow:0 0 7px rgba(0,210,255,.35);letter-spacing:.2px}
+#flightView .tracking-stat{font-size:11px!important}
 </style></head>
 <body><main id="screen">
 <img id="cockpit" src="cockpit.jpg" alt="Cyber Command Center cockpit met aarde en wereld in beeld">
@@ -561,9 +564,11 @@ async function startFlightTracking(force=false){
   lastFlightFetch=Date.now();
   const snapshotTime=data.fetched_at?new Date(data.fetched_at):null;
   const ageMinutes=snapshotTime&&!Number.isNaN(snapshotTime.getTime())?Math.max(0,Math.round((Date.now()-snapshotTime.getTime())/60000)):null;
-  const timeLabel=snapshotTime&&!Number.isNaN(snapshotTime.getTime())?fmt('Europe/Amsterdam',{hour:'2-digit',minute:'2-digit'}).format(snapshotTime):'onbekend';
-  status.textContent=ageMinutes!==null&&ageMinutes>25?'⚠ Laatste vliegtuigmomentopname van '+timeLabel+' · mogelijk verouderd':'● Vliegtuigwaarnemingen rond Rotterdam · momentopname '+timeLabel;
-  document.getElementById('flightStats').innerHTML=trackingStat('Vliegtuigen:',flightMarkers.length)+trackingStat('Zoekgebied:','250 zeemijl rond Rotterdam')+trackingStat('Update:','elke 10 minuten');
+  const timeLabel=snapshotTime&&!Number.isNaN(snapshotTime.getTime())?fmt('Europe/Amsterdam',{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(snapshotTime):'onbekend';
+  const dateLabel=snapshotTime&&!Number.isNaN(snapshotTime.getTime())?fmt('Europe/Amsterdam',{day:'2-digit',month:'2-digit',year:'numeric'}).format(snapshotTime):'datum onbekend';
+  const ageLabel=ageMinutes===null?'leeftijd onbekend':ageMinutes===0?'zojuist':ageMinutes+' min geleden';
+  status.textContent=ageMinutes!==null&&ageMinutes>25?'⚠ DATA VERVERSD: '+dateLabel+' om '+timeLabel+' · '+ageLabel+' · mogelijk verouderd':'● DATA LAATST VERVERSD: '+dateLabel+' om '+timeLabel+' · '+ageLabel+' · automatisch elke 10 min';
+  document.getElementById('flightStats').innerHTML=trackingStat('Vliegtuigen:',flightMarkers.length)+trackingStat('Zoekgebied:','250 zeemijl rond Rotterdam')+trackingStat('Laatste update:',dateLabel+' · '+timeLabel)+trackingStat('Verversing:','elke 10 minuten');
   if(!flightTimer)flightTimer=setInterval(()=>{if(document.getElementById('flightView').classList.contains('active'))startFlightTracking(true);},600000);
  }catch(e){status.textContent='Vliegtuigmomentopname niet beschikbaar: '+(e.message||'onbekende fout');document.getElementById('flightStats').innerHTML=trackingStat('Status:','Geen actuele momentopname')+trackingStat('Bron:','ADSB.lol · lokale cache');}
 }
