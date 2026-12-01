@@ -201,6 +201,21 @@
 
 #flightView .tracking-toolbar span{font-size:13px!important;font-weight:800!important;color:#79f4ff!important;text-shadow:0 0 7px rgba(0,210,255,.35);letter-spacing:.2px}
 #flightView .tracking-stat{font-size:11px!important}
+
+/* Visuele tekst op de vijfde cockpitknop vervangen */
+#tabs button:nth-child(5){position:relative}
+#tabs button:nth-child(5)::after{
+ content:"LIVE LUCHTVERKEER";
+ position:absolute;left:3%;right:3%;top:27%;bottom:27%;
+ display:flex;align-items:center;justify-content:center;
+ color:#8ff4ff;font-size:clamp(8px,.72vw,12px);font-weight:800;
+ letter-spacing:.025em;white-space:nowrap;
+ background:rgba(2,13,27,.97);border:1px solid rgba(22,199,244,.65);
+ border-radius:7px;text-shadow:0 0 7px rgba(0,210,255,.55);
+ box-shadow:inset 0 0 10px rgba(0,173,225,.12);
+ pointer-events:none
+}
+
 </style></head>
 <body><main id="screen">
 <img id="cockpit" src="cockpit.jpg" alt="Cyber Command Center cockpit met aarde en wereld in beeld">
